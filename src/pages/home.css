@@ -541,6 +541,22 @@
   max-width: 46ch;
 }
 
+.hm-interests {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(10px, 2vw, 22px);
+  border-top: 1px solid var(--h-line);
+  padding-top: 20px;
+}
+
+.hm-interests p {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.1;
+}
+
 /* ---------- contact ---------- */
 .hm-contact {
   border-top: 1px solid var(--h-line);

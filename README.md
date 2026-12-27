@@ -26,7 +26,8 @@ npm run preview   # serve the production build
 | Allowed research note categories | `src/data/noteCategories.ts` |
 | Markdown → HTML build step (blog and notes) | `plugins/markdownContent.ts` |
 | External writing (articles on other sites) | `src/data/externalWriting.ts` |
-| What I am learning (Learning page and home page) | `src/data/learning.ts` |
+| What I am learning (Learning, home and About pages) | `src/data/learning.ts` |
+| What I am interested in (same three pages) | `src/data/site.ts` (`interests`) |
 | Learning page layout | `src/pages/Learning.tsx` |
 | Colours and fonts (each colour is a `light-dark(light, dark)` pair; fonts load from Google Fonts in `index.html`) | `src/index.css` (`@theme` block) |
 | Light/dark toggle (dark by default; light only when picked with the toggle) | `src/components/ThemeToggle.tsx`, inline script in `index.html` |
@@ -146,8 +147,10 @@ Append an entry to `externalWriting` in `src/data/externalWriting.ts` with `titl
 
 ## Learning page
 
-`/learning` lists what I am learning right now. The topics and their one-line descriptions are in
-`src/data/learning.ts`; the same list appears in the "Currently learning" section of the home page.
+`/learning` lists what I am learning right now, then what I am interested in more broadly. The
+learning topics and their one-line descriptions are in `src/data/learning.ts`; the interests are
+`interests` in `src/data/site.ts`. Both also appear in the home page's "Currently learning"
+section and in the About page's "Learning and interests" section.
 
 ## Updating the CV
 

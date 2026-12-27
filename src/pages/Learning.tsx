@@ -1,11 +1,14 @@
 import PageHeader from "../components/PageHeader";
+import SectionHeading from "../components/SectionHeading";
+import Separated from "../components/Separated";
 import { learning } from "../data/learning";
+import { site } from "../data/site";
 
 export default function Learning() {
   return (
     <>
       <PageHeader title="Learning">
-        <p>What I am learning right now.</p>
+        <p>What I am learning right now, and what I am interested in.</p>
       </PageHeader>
 
       <ul>
@@ -31,6 +34,13 @@ export default function Learning() {
           </li>
         ))}
       </ul>
+
+      <section aria-labelledby="interested-in" className="mt-16 sm:mt-20">
+        <SectionHeading id="interested-in">Interested in</SectionHeading>
+        <p className="max-w-3xl font-display text-[clamp(1.6rem,3.2vw,2.6rem)] leading-[1.05] font-bold text-ink">
+          <Separated items={site.interests} />
+        </p>
+      </section>
     </>
   );
 }
