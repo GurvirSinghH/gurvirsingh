@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { getProject, type Project } from "../data/projects";
 import { learning } from "../data/learning";
+import Separated from "../components/Separated";
 import { site } from "../data/site";
 import { startHome } from "../lib/homeEffects";
 import "./home.css";
@@ -122,8 +123,8 @@ export default function Home() {
           <div className="hm-hero-foot">
             <p className="hm-lede">
               I build machine learning tools for messy real-world data, from log anomaly detection to
-              LLM-driven Blender scripting. Right now I'm working through an AI engineering course, from ML
-              foundations to LLMs and agents.
+              LLM-driven Blender scripting. Right now I'm learning physics-informed ML and how language
+              models work on the inside.
             </p>
             <div className="hm-cta-row">
               <a className="hm-btn hm-btn-solid" href="#work">
@@ -145,7 +146,7 @@ export default function Home() {
               I enjoy learning how things work, building with what I learn, and solving problems along the
               way.{" "}
               <span className="hm-soft">
-                Right now that means AI engineering, machine learning and physics-informed ML, plus a wider
+                Right now that means physics-informed ML, LLM interpretability and building websites, plus a wider
                 curiosity about where technology meets other fields.
               </span>
             </p>
@@ -258,6 +259,12 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <div className="hm-interests">
+              <h3 className="hm-eyebrow">Interested in</h3>
+              <p>
+                <Separated items={site.interests} />
+              </p>
+            </div>
           </div>
         </div>
       </section>

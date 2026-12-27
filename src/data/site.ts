@@ -35,16 +35,15 @@ export const site = {
     "Computer Graphics",
   ],
 
-  // Shown on the About page: what I am focused on now, then broader interests.
-  interests: {
-    current: [
-      "AI Engineering",
-      "Machine Learning",
-      "Physics-Informed Machine Learning",
-      "Data Science",
-    ],
-    broader: ["Scientific Computing", "Software Engineering"],
-  },
+  // What I am interested in more broadly. Shown under "Interested in" on the Learning page,
+  // the home page and the About page. What I am learning right now is in src/data/learning.ts.
+  interests: [
+    "AI Engineering",
+    "Machine Learning",
+    "Data Science",
+    "Scientific Computing",
+    "Software Engineering",
+  ],
 
   languages: ["Python", "C++", "C", "Java", "HTML", "CSS"],
   mlTools: ["NumPy", "Pandas", "Scikit-learn", "Matplotlib", "Seaborn", "Plotly", "Streamlit"],

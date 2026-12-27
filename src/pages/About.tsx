@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import PageHeader from "../components/PageHeader";
 import SectionHeading from "../components/SectionHeading";
 import Separated from "../components/Separated";
+import { learning } from "../data/learning";
 import { site } from "../data/site";
 
 /** A small grey label with its values on the line below. */
@@ -29,8 +30,9 @@ export default function About() {
           Data Science.
         </p>
         <p>
-          I am currently working through an AI engineering course, from math and ML foundations to
-          LLMs, RAG and agents, and learning physics-informed machine learning. What interests me most about machine learning is not being tied to one
+          I am currently learning physics-informed machine learning, LLM interpretability (how
+          language models work on the inside) and web development. What interests me most about
+          machine learning is not being tied to one
           application or field, but understanding it well enough to use it when a problem calls
           for it. More generally, I get curious about technical problems even when they fall
           outside my specialization.
@@ -76,10 +78,10 @@ export default function About() {
       </section>
 
       <section aria-labelledby="interests" className="mt-12">
-        <SectionHeading id="interests">Interests</SectionHeading>
+        <SectionHeading id="interests">Learning and interests</SectionHeading>
         <div className="space-y-3">
-          <LabeledRow label="Current focus" items={site.interests.current} />
-          <LabeledRow label="Also interested in" items={site.interests.broader} />
+          <LabeledRow label="Currently learning" items={learning.map((item) => item.topic)} />
+          <LabeledRow label="Interested in" items={site.interests} />
         </div>
       </section>
 
