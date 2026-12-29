@@ -34,7 +34,7 @@ if (!META_BLOCK.test(template) || !template.includes("<!--app-html-->")) {
 const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-function headTags({ title, description }, path) {
+function headTags({ title, description, noindex }, path) {
   const url = path === null ? null : siteUrl + (path === "/" ? "/" : path);
   const image = `${siteUrl}/og-image.png`;
   return [
@@ -54,7 +54,7 @@ function headTags({ title, description }, path) {
     `<meta name="twitter:title" content="${escape(title)}" />`,
     `<meta name="twitter:description" content="${escape(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
-    path === null && `<meta name="robots" content="noindex" />`,
+    (path === null || noindex) && `<meta name="robots" content="noindex" />`,
   ]
     .filter(Boolean)
     .join("\n    ");

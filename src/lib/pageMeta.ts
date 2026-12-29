@@ -11,6 +11,8 @@ import { posts } from "./blog";
 export interface PageMeta {
   title: string;
   description: string;
+  /** Keep the page out of search results and the sitemap. */
+  noindex?: boolean;
 }
 
 const DEFAULT: PageMeta = {
@@ -44,6 +46,8 @@ const pages: Record<string, PageMeta> = {
     "About Gurvir Singh: education, interests, programming languages and tools, and contact details.",
   ),
   "/cv": page("CV", "Curriculum vitae of Gurvir Singh (PDF)."),
+  // The private Write page (src/pages/Admin.tsx).
+  "/admin": { ...page("Write", "Private page for writing and publishing blog posts."), noindex: true },
 };
 
 for (const project of projects) {
@@ -66,7 +70,8 @@ export const notFoundMeta = NOT_FOUND;
 /** Every page to prerender. */
 export const prerenderPaths: string[] = Object.keys(pages);
 
-/** Pages listed in sitemap.xml: all of them, except the Blog page while it is empty. */
+/** Pages listed in sitemap.xml: all of them, except private pages and the Blog page while it is empty. */
 export const sitemapPaths: string[] = prerenderPaths.filter(
-  (path) => path !== "/blog" || posts.length > 0 || externalWriting.length > 0,
+  (path) =>
+    !pages[path].noindex && (path !== "/blog" || posts.length > 0 || externalWriting.length > 0),
 );

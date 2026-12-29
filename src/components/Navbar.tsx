@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { externalWriting } from "../data/externalWriting";
 import { site } from "../data/site";
-import { posts } from "../lib/blog";
 import ThemeToggle from "./ThemeToggle";
 
-// Blog is only listed once there is something to read. The CV is a button at the right
-// of the bar (it opens the PDF directly), so it is always visible, also on phones.
+// The CV is a button at the right of the bar (it opens the PDF directly), so it is
+// always visible, also on phones.
 const navItems = [
   { to: "/projects", label: "Projects" },
-  ...(posts.length > 0 || externalWriting.length > 0 ? [{ to: "/blog", label: "Blog" }] : []),
+  { to: "/blog", label: "Blog" },
   { to: "/learning", label: "Learning" },
   { to: "/about", label: "About" },
 ];

@@ -4,6 +4,8 @@ import { getProject, type Project } from "../data/projects";
 import { learning } from "../data/learning";
 import Separated from "../components/Separated";
 import { site } from "../data/site";
+import { posts } from "../lib/blog";
+import { formatDate } from "../lib/formatDate";
 import { startHome } from "../lib/homeEffects";
 import "./home.css";
 
@@ -268,6 +270,43 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* The latest posts. Shown once there is at least one; the Blog page is always in the navbar. */}
+      {posts.length > 0 && (
+        <section className="hm-band hm-tight" id="writing" aria-labelledby="home-writing">
+          <div className="hm-wrap">
+            <div className="hm-work-head">
+              <div className="hm-titles">
+                <p className="hm-eyebrow">Writing</p>
+                <h2 id="home-writing" className="hm-section-title">
+                  From the blog
+                </h2>
+              </div>
+              <Link className="hm-more" to="/blog">
+                All posts <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <ol className="hm-posts">
+              {posts.slice(0, 3).map((post) => (
+                <li key={post.slug}>
+                  <time className="hm-post-date" dateTime={post.date}>
+                    {formatDate(post.date)}
+                  </time>
+                  <div className="hm-post-body">
+                    <h3>
+                      <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    {post.description && <p>{post.description}</p>}
+                  </div>
+                  <span className="hm-post-read">
+                    {post.readingMinutes} min read <span aria-hidden="true">→</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       <section className="hm-band hm-contact" id="contact" aria-labelledby="home-contact">
         <div className="hm-wrap">
