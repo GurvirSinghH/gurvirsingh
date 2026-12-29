@@ -1,8 +1,31 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/contact", "destination": "/about", "permanent": true },
-    { "source": "/notes", "destination": "/learning", "permanent": false },
-    { "source": "/notes/:slug*", "destination": "/learning", "permanent": false }
+    {
+      "source": "/contact",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/notes",
+      "destination": "/learning",
+      "permanent": false
+    },
+    {
+      "source": "/notes/:slug*",
+      "destination": "/learning",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

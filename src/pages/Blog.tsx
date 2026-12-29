@@ -19,7 +19,14 @@ export default function Blog() {
         {posts.length > 0 ? (
           <PostList posts={posts} />
         ) : (
-          <p className="text-muted">No posts yet.</p>
+          <div className="border-y border-rule py-14 sm:py-20">
+            <p className="font-display text-[clamp(2.2rem,6vw,4.5rem)] leading-[0.9] font-extrabold text-ink">
+              No posts yet.
+            </p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+              Posts will appear here as I publish them.
+            </p>
+          </div>
         )}
       </section>
 

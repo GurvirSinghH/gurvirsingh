@@ -557,6 +557,71 @@
   line-height: 1.1;
 }
 
+/* ---------- from the blog ---------- */
+.hm-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--h-line);
+}
+
+.hm-posts li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding-block: clamp(18px, 2.4vw, 30px);
+  border-bottom: 1px solid var(--h-line);
+}
+
+.hm-post-date,
+.hm-post-read {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--h-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-post-body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hm-post-body h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  line-height: 0.92;
+}
+
+/* The whole row is clickable. */
+.hm-post-body h3 a {
+  color: var(--h-fg);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.hm-post-body h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hm-posts li:hover h3 a,
+.hm-post-body h3 a:focus-visible {
+  color: var(--h-cool);
+}
+
+.hm-post-body p {
+  color: var(--h-dim);
+  max-width: 60ch;
+}
+
 /* ---------- contact ---------- */
 .hm-contact {
   border-top: 1px solid var(--h-line);
@@ -673,5 +738,10 @@
 
   .hm-ctrl .hm-all {
     flex-basis: 100%;
+  }
+
+  .hm-posts li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
 }

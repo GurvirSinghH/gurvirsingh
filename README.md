@@ -21,7 +21,10 @@ npm run preview   # serve the production build
 | Projects (all cards on Home and Projects) | `src/data/projects.ts` |
 | Ghost Battery idea page | `src/pages/project-details/GhostBattery.tsx` |
 | Blog posts (Markdown) | `src/content/blog/*.md` |
-| Images used in blog posts | `public/images/blog/` |
+| Images used in blog posts | `public/images/blog/` (the Write page puts each post's images in `public/images/blog/<slug>/`) |
+| Private Write page for publishing posts (`/admin`) | `src/pages/Admin.tsx`, loaded by `src/pages/AdminRoute.tsx` |
+| Write page settings (repository, folders, image size) and its GitHub calls | `src/admin/config.ts`, `src/admin/github.ts` |
+| "From the blog" band on the home page (latest three posts) | `src/pages/Home.tsx` |
 | Research notes (Markdown; not shown on the site yet, see below) | `src/content/notes/*.md` |
 | Allowed research note categories | `src/data/noteCategories.ts` |
 | Markdown → HTML build step (blog and notes) | `plugins/markdownContent.ts` |
@@ -69,6 +72,9 @@ For a details page: create a component in `src/pages/project-details/`, register
 
 ## Writing a blog post
 
+The easiest way is the private Write page, described in the next section. To add a post by
+hand instead:
+
 1. Create a Markdown file in `src/content/blog/`, e.g. `src/content/blog/what-is-piml.md`.
 2. Start it with frontmatter:
 
@@ -101,7 +107,48 @@ For a details page: create a component in `src/pages/project-details/`, register
 If the frontmatter is invalid (missing title, badly formatted date, duplicate slug) the build
 stops with a message naming the file.
 
-With no Markdown files in `src/content/blog/`, the Blog page shows "No posts yet."
+With no Markdown files in `src/content/blog/`, the Blog page shows "No posts yet." and the home
+page leaves out its "From the blog" band. The Blog link is always in the navbar.
+
+## Publishing posts from the Write page
+
+[gurvirsingh.in/admin](https://gurvirsingh.in/admin) is a private page for writing and
+publishing blog posts. It isn't linked from anywhere, search engines are told not to list it,
+and it shows nothing but a sign-in box until you sign in with a GitHub token that belongs to
+`GurvirSinghH`.
+
+How it works:
+
+- **Publish** saves the post as `src/content/blog/<slug>.md`, and its images in
+  `public/images/blog/<slug>/`, in one commit straight to `main`. Vercel then rebuilds the site,
+  and the post is live about a minute later. **Publish changes** and **Unpublish** work the
+  same way.
+- **Drafts stay in the browser** you wrote them in. They aren't uploaded or visible to anyone
+  until you publish, and they don't follow you to another device.
+- **Images** you add with the Image button are scaled down to 1600 pixels wide and saved as WebP.
+  They upload together with the post when you publish, so keep the page open until then.
+- **The address** (`/blog/<slug>`) follows the title until you publish. After that it is fixed,
+  so links to the post keep working.
+- **Unpublish** removes the post and its images from the site. The repository is public, so a
+  published post's file can also be seen on GitHub, like the rest of the site.
+
+### Making the GitHub token (once)
+
+The token is what proves it's you. It only needs to change this one repository.
+
+1. Open [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)
+   (GitHub → your picture → **Settings** → **Developer settings** → **Personal access tokens** →
+   **Fine-grained tokens** → **Generate new token**).
+2. **Token name:** `gurvirsingh.in Write page`. **Expiration:** pick a date, for example a year
+   from now. When it expires, make a new one the same way.
+3. **Repository access:** choose **Only select repositories**, then pick `GurvirSinghH/gurvirsingh`.
+4. **Permissions** → **Repository permissions** → **Contents:** choose **Read and write**.
+   (GitHub adds **Metadata: Read-only** by itself.)
+5. Click **Generate token** and copy it. It starts with `github_pat_`.
+6. Open `/admin`, paste the token and click **Sign in**.
+
+The token is stored only in that browser, and only ever sent to GitHub. **Sign out** forgets
+it. If it ever leaks, delete it on the same GitHub page and make a new one.
 
 ## Writing a research note
 
